@@ -1,0 +1,8 @@
+{
+  "name": "branch-runner",
+  "version": "0.1.0",
+  "description": "Branch Runner — git checkoutで分岐を乗り換える横スクロールランナー",
+  "scripts": { "start": "npx serve ." },
+  "keywords": ["git", "game", "hackathon"],
+  "license": "MIT"
+}

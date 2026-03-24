@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branch Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== ヘッダー HUD ===== -->
+  <header id="header">
+    <div id="header-left">
+      <span class="logo">Git Game</span>
+      <h1>Branch Runner</h1>
+    </div>
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">DISTANCE</span>
+        <span id="hud-dist" class="hud-val">0m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BRANCH</span>
+        <span id="hud-branch" class="hud-val">main</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SPEED</span>
+        <span id="hud-speed" class="hud-val">x3.5</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LIVES</span>
+        <span id="hud-lives" class="hud-val">❤️❤️❤️</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 距離バー ===== -->
+  <div id="dist-bar">
+    <div id="dist-fill"></div>
+    <span id="dist-goal">3000m</span>
+  </div>
+
+  <!-- ===== メインエリア ===== -->
+  <div id="main">
+
+    <!-- ゲームエリア -->
+    <div id="game-wrap">
+      <div id="game-area">
+        <!-- レーンとオブジェクトはJSで生成 -->
+      </div>
+      <div id="milestone-banner" class="hidden"></div>
+    </div>
+
+    <!-- コマンドパネル -->
+    <aside id="side-panel">
+      <div class="panel-header">⌨️ Commands</div>
+      <ul id="cmd-list"></ul>
+
+      <div class="panel-header" style="margin-top:10px">📋 Log</div>
+      <div id="game-log"></div>
+    </aside>
+
+  </div>
+
+  <!-- ===== ターミナル ===== -->
+  <div id="terminal">
+    <form id="term-form">
+      <span id="term-prompt">$ </span>
+      <input
+        id="term-input"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="準備中..."
+        disabled
+      >
+    </form>
+  </div>
+
+</div>
+
+<!-- ===== ゲームオーバー ===== -->
+<div id="overlay" class="hidden">
+  <div id="overlay-card">
+    <div id="overlay-icon">💀</div>
+    <div id="overlay-title">GAME OVER</div>
+    <div id="overlay-sub">バグに追いつかれてしまいました...</div>
+    <div id="overlay-dist" class="overlay-stat"></div>
+    <div id="overlay-score" class="overlay-stat"></div>
+    <div id="overlay-hi" class="overlay-stat hi"></div>
+    <div class="overlay-section-label">今回使ったコマンド</div>
+    <ul id="overlay-cmds"></ul>
+    <button class="btn btn-primary" id="btn-replay">もう一度走る</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/commands.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
